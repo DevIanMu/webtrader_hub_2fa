@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTRADE - Account Security</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f6f8;
+            color: #1a1a1a;
+        }
+
+        /* Header */
+        .header {
+            height: 60px;
+            background: #fff;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: #2563eb;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .search-box {
+            width: 280px;
+            height: 36px;
+            background: #f5f6f8;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .balance-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .balance-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .balance-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .balance-value {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .btn {
+            height: 36px;
+            padding: 0 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #666;
+            border: 1px solid #d9d9d9;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Layout */
+        .layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 60px;
+        }
+
+        /* Main Sidebar */
+        .main-sidebar {
+            width: 72px;
+            background: #fff;
+            border-right: 1px solid #e8e8e8;
+            padding: 16px 0;
+            position: fixed;
+            left: 0;
+            top: 60px;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 99;
+        }
+
+        .main-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 12px 8px;
+            color: #666;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            width: 56px;
+            border-radius: 8px;
+            margin-bottom: 4px;
+        }
+
+        .main-nav-item:hover {
+            background: #f5f6f8;
+            color: #2563eb;
+        }
+
+        .main-nav-item.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .main-nav-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* Sub Sidebar */
+        .sub-sidebar {
+            width: 200px;
+            background: #fff;
+            border-right: 1px solid #e8e8e8;
+            padding: 16px 0;
+            position: fixed;
+            left: 72px;
+            top: 60px;
+            bottom: 0;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .sub-sidebar.show {
+            display: block;
+        }
+
+        .sub-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            margin: 0 8px;
+            border-radius: 6px;
+        }
+
+        .sub-nav-item:hover {
+            background: #f5f6f8;
+            color: #2563eb;
+        }
+
+        .sub-nav-item.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .sub-nav-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .sub-nav-divider {
+            height: 1px;
+            background: #e8e8e8;
+            margin: 16px 12px;
+        }
+
+        .action-buttons {
+            padding: 0 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-deposit {
+            width: 100%;
+            height: 36px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-withdraw {
+            width: 100%;
+            height: 36px;
+            background: transparent;
+            color: #666;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 72px;
+            padding: 32px 40px;
+            min-height: calc(100vh - 60px);
+            transition: margin-left 0.3s;
+        }
+
+        .main-content.with-subnav {
+            margin-left: 272px;
+        }
+
+        .content-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .page-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        /* Security Card */
+        .security-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 8px;
+            margin-bottom: 16px;
+            border: 1px solid #e8e8e8;
+        }
+
+        .security-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .security-item:last-child {
+            border-bottom: none;
+        }
+
+        .security-item-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .security-icon {
+            width: 44px;
+            height: 44px;
+            background: #f5f6f8;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            font-size: 20px;
+        }
+
+        .security-icon.success {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .security-icon.warning {
+            background: #fffbeb;
+            color: #f59e0b;
+        }
+
+        .security-icon.info {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .security-info h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .security-info p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+            max-width: 500px;
+        }
+
+        .security-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-text {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .status-text.verified {
+            color: #16a34a;
+        }
+
+        .status-text.unverified {
+            color: #999;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-badge.disabled {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-badge.enabled {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .btn-action {
+            height: 36px;
+            padding: 0 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            min-width: 80px;
+        }
+
+        .btn-blue {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #666;
+            border: 1px solid #d9d9d9;
+        }
+
+        .btn-danger {
+            background: transparent;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        /* 2FA Expandable Section */
+        .twofa-options {
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .twofa-options-divider {
+            height: 1px;
+            background: #f0f0f0;
+            margin: 0 20px;
+        }
+
+        .twofa-options-content {
+            padding: 20px 20px 24px 80px;
+        }
+
+        .twofa-options-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+
+        .twofa-option-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .twofa-option-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .twofa-option-item:hover {
+            background: #f1f5f9;
+        }
+
+        .twofa-option-item.active {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .twofa-option-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .twofa-option-icon {
+            width: 44px;
+            height: 44px;
+            background: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .twofa-option-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .twofa-option-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .twofa-option-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 56px;
+            height: 30px;
+            background: #e5e7eb;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch.active {
+            background: #2563eb;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: #fff;
+            border-radius: 50%;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .toggle-switch.active::after {
+            left: 29px;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 440px;
+            padding: 32px;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            background: #eff6ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 28px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 48px;
+            padding: 0 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .verification-input-wrapper {
+            display: flex;
+            gap: 12px;
+        }
+
+        .verification-input-wrapper .form-input {
+            flex: 1;
+        }
+
+        .btn-send-code {
+            height: 48px;
+            padding: 0 20px;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .btn-send-code:hover:not(:disabled) {
+            background: #e5e7eb;
+        }
+
+        .btn-send-code:disabled {
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+            height: 48px;
+            font-size: 15px;
+        }
+
+        .success-icon {
+            background: #dcfce7 !important;
+            color: #16a34a !important;
+        }
+
+        .warning-icon {
+            background: #fef3c7 !important;
+            color: #f59e0b !important;
+        }
+
+        /* Footer Bar */
+        .footer-bar {
+            position: fixed;
+            bottom: 0;
+            left: 272px;
+            right: 0;
+            height: 36px;
+            background: #fff;
+            border-top: 1px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .price-up {
+            color: #16a34a;
+        }
+
+        .price-down {
+            color: #dc2626;
+        }
+
+        /* Page visibility */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: #fff;
+            border-radius: 8px;
+            padding: 14px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+            max-width: 480px;
+            border-left: 4px solid #16a34a;
+            animation: toastSlideIn 0.3s ease;
+            pointer-events: auto;
+        }
+
+        .toast.toast-exit {
+            animation: toastSlideOut 0.3s ease forwards;
+        }
+
+        @keyframes toastSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes toastSlideOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+            background: #dcfce7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #16a34a;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-message {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        .toast-close {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #999;
+            font-size: 16px;
+            flex-shrink: 0;
+            border: none;
+            background: transparent;
+            padding: 0;
+        }
+
+        .toast-close:hover {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">M</div>
+                MTRADE
+            </div>
+            <div class="search-box">
+                <span>Search symbols</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="balance-info">
+                <div class="balance-item">
+                    <span class="balance-label">USD</span>
+                    <span class="balance-value">748,987.98</span>
+                </div>
+                <div class="balance-item">
+                    <span class="balance-label">USD</span>
+                    <span class="balance-value">748.00</span>
+                </div>
+            </div>
+            <button class="btn btn-primary">Deposit</button>
+            <button class="btn btn-secondary">Demo</button>
+            <div class="user-avatar">U</div>
+        </div>
+    </header>
+
+    <!-- Layout -->
+    <div class="layout">
+        <!-- Main Sidebar -->
+        <aside class="main-sidebar">
+            <a href="#" class="main-nav-item">
+                <span class="main-nav-icon">WL</span>
+                <span class="main-nav-text">Watchlist</span>
+            </a>
+            <a href="#" class="main-nav-item">
+                <span class="main-nav-icon">MK</span>
+                <span class="main-nav-text">Market</span>
+            </a>
+            <a href="#" class="main-nav-item">
+                <span class="main-nav-icon">NW</span>
+                <span class="main-nav-text">News</span>
+            </a>
+            <a href="#" class="main-nav-item">
+                <span class="main-nav-icon">TR</span>
+                <span class="main-nav-text">Tutorials</span>
+            </a>
+            <a href="#" class="main-nav-item active" id="hub-nav" onclick="toggleHub(event)">
+                <span class="main-nav-icon">HB</span>
+                <span class="main-nav-text">Hub</span>
+            </a>
+        </aside>
+
+        <!-- Sub Sidebar -->
+        <aside class="sub-sidebar show" id="sub-sidebar">
+            <div class="sub-nav-item" onclick="showPage('account-info')">
+                <span class="sub-nav-icon">AI</span>
+                <span>Account Information</span>
+            </div>
+            <div class="sub-nav-item" onclick="showPage('my-assets')">
+                <span class="sub-nav-icon">MA</span>
+                <span>My Assets</span>
+            </div>
+            <div class="sub-nav-item" onclick="showPage('account-statement')">
+                <span class="sub-nav-icon">AS</span>
+                <span>Account Statement</span>
+            </div>
+            <div class="sub-nav-item" onclick="showPage('withdrawal-account')">
+                <span class="sub-nav-icon">WA</span>
+                <span>Withdrawal Account</span>
+            </div>
+            <div class="sub-nav-item active" onclick="showPage('security-list')">
+                <span class="sub-nav-icon">SC</span>
+                <span>Account Security</span>
+            </div>
+            <div class="sub-nav-item" onclick="showPage('promotion-center')">
+                <span class="sub-nav-icon">PC</span>
+                <span>Promotion Center</span>
+            </div>
+            <div class="sub-nav-item" onclick="showPage('your-vouchers')">
+                <span class="sub-nav-icon">YV</span>
+                <span>Your Vouchers</span>
+            </div>
+
+            <div class="sub-nav-divider"></div>
+
+            <div class="action-buttons">
+                <button class="btn-deposit">Deposit</button>
+                <button class="btn-withdraw">Withdrawal</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content with-subnav" id="main-content">
+            <div class="content-wrapper">
+                <!-- Account Security -->
+                <div id="security-list" class="page-section active">
+                    <h1 class="page-title">Account Security</h1>
+                    <p class="page-desc">For account security and to ensure you receive notifications of our services, it is recommended that you complete at least one of the following verifications.</p>
+
+                    <!-- Email -->
+                    <div class="security-card">
+                        <div class="security-item" id="email-item">
+                            <div class="security-item-left">
+                                <div class="security-icon" id="email-icon">@</div>
+                                <div class="security-info">
+                                    <h3>Email</h3>
+                                    <p>Verify your email address for essential account updates and enhanced account security</p>
+                                </div>
+                            </div>
+                            <div class="security-status">
+                                <span id="email-status" class="status-text unverified">Unverified</span>
+                                <button id="email-btn" class="btn-action btn-blue" onclick="verifyEmail()">Verify</button>
+                            </div>
+                        </div>
+
+                        <div class="security-item" id="phone-item">
+                            <div class="security-item-left">
+                                <div class="security-icon" id="phone-icon">#</div>
+                                <div class="security-info">
+                                    <h3>Phone Number</h3>
+                                    <p>Verify your Phone Number for essential account updates and enhanced account security</p>
+                                </div>
+                            </div>
+                            <div class="security-status">
+                                <span id="phone-status" class="status-text unverified">Unverified</span>
+                                <button id="phone-btn" class="btn-action btn-blue" onclick="verifyPhone()">Verify</button>
+                            </div>
+                        </div>
+
+                        <div class="security-item">
+                            <div class="security-item-left">
+                                <div class="security-icon warning">*</div>
+                                <div class="security-info">
+                                    <h3>Password</h3>
+                                    <p>Create your login password for enhanced account security</p>
+                                </div>
+                            </div>
+                            <div class="security-status">
+                                <span class="status-text unverified">No password set</span>
+                                <button class="btn-action btn-blue">Set</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2FA Section - Expandable -->
+                    <div class="security-card">
+                        <div class="security-item" style="cursor: pointer;" onclick="toggle2FASection()">
+                            <div class="security-item-left">
+                                <div class="security-icon info">S</div>
+                                <div class="security-info">
+                                    <h3>Two-Factor Authentication</h3>
+                                    <p>Add an extra layer of security to your account</p>
+                                </div>
+                            </div>
+                            <div class="security-status">
+                                <span id="list-2fa-badge" class="status-badge disabled">
+                                    Disabled
+                                </span>
+                                <span id="twofa-arrow" style="color: #999; margin-left: 8px; transition: transform 0.3s;">▼</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Expanded 2FA Options -->
+                        <div id="twofa-options" class="twofa-options" style="display: none;">
+                            <div class="twofa-options-divider"></div>
+                            <div class="twofa-options-content">
+                                <h4 class="twofa-options-title">Authentication Methods:</h4>
+                                
+                                <!-- SMS Method -->
+                                <div id="sms-method-card" class="twofa-option-item">
+                                    <div class="twofa-option-left">
+                                        <div class="twofa-option-icon">#</div>
+                                        <div class="twofa-option-info">
+                                            <span class="twofa-option-name">SMS</span>
+                                            <span class="twofa-option-desc">Receive verification code via text message</span>
+                                        </div>
+                                    </div>
+                                    <div id="sms-toggle-card" class="toggle-switch" onclick="toggle2FA('sms', event)"></div>
+                                </div>
+                                
+                                <!-- Email Method -->
+                                <div id="email-method-card" class="twofa-option-item">
+                                    <div class="twofa-option-left">
+                                        <div class="twofa-option-icon">@</div>
+                                        <div class="twofa-option-info">
+                                            <span class="twofa-option-name">Email</span>
+                                            <span class="twofa-option-desc">Receive verification code via email</span>
+                                        </div>
+                                    </div>
+                                    <div id="email-toggle-card" class="toggle-switch" onclick="toggle2FA('email', event)"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Close Account -->
+                    <div class="security-card">
+                        <div class="security-item">
+                            <div class="security-item-left">
+                                <div class="security-icon" style="color: #dc2626; background: #fef2f2;">X</div>
+                                <div class="security-info">
+                                    <h3>Close Account</h3>
+                                    <p>Please note, once your account closure request has been accepted, your account could not be restored.</p>
+                                </div>
+                            </div>
+                            <button class="btn-action btn-danger">Close Account</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Pages -->
+                <div id="account-info" class="page-section">
+                    <h1 class="page-title">Account Information</h1>
+                    <p class="page-desc">View and manage your account details</p>
+                </div>
+
+                <div id="my-assets" class="page-section">
+                    <h1 class="page-title">My Assets</h1>
+                    <p class="page-desc">View your asset portfolio</p>
+                </div>
+
+                <div id="account-statement" class="page-section">
+                    <h1 class="page-title">Account Statement</h1>
+                    <p class="page-desc">View your transaction history</p>
+                </div>
+
+                <div id="withdrawal-account" class="page-section">
+                    <h1 class="page-title">Withdrawal Account</h1>
+                    <p class="page-desc">Manage your withdrawal methods</p>
+                </div>
+
+                <div id="promotion-center" class="page-section">
+                    <h1 class="page-title">Promotion Center</h1>
+                    <p class="page-desc">View available promotions and bonuses</p>
+                </div>
+
+                <div id="your-vouchers" class="page-section">
+                    <h1 class="page-title">Your Vouchers</h1>
+                    <p class="page-desc">Manage your vouchers and coupons</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Bar -->
+        <div class="footer-bar" id="footer-bar">
+            <div class="footer-left">
+                <span class="footer-item">Popular Symbols</span>
+                <span class="footer-item">WTI 88.52</span>
+                <span class="footer-item price-up">EURUSD 1.06302</span>
+            </div>
+            <div class="footer-item">
+                Local Time: Sep 5, 2022, 15:50:13
+            </div>
+        </div>
+    </div>
+
+    <!-- Enable 2FA Modal -->
+    <div id="enable-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-icon">🔐</div>
+                <h3 class="modal-title">Enable Two-Factor Authentication</h3>
+                <p id="enable-modal-desc" class="modal-desc">Enter the verification code sent to your phone to enable SMS authentication</p>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Verification Code</label>
+                <div class="verification-input-wrapper">
+                    <input type="text" class="form-input" placeholder="Enter 6-digit code" maxlength="6">
+                    <button id="send-code-btn" class="btn-send-code" onclick="sendCode()">Send Code</button>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('enable-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmEnable()">Enable</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disable 2FA Modal -->
+    <div id="disable-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-icon warning-icon">⚠️</div>
+                <h3 class="modal-title">Disable Two-Factor Authentication?</h3>
+                <p id="disable-modal-desc" class="modal-desc">Enter the verification code sent to your phone to disable 2FA. This will make your account less secure.</p>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Verification Code</label>
+                <div class="verification-input-wrapper">
+                    <input type="text" class="form-input" placeholder="Enter 6-digit code" maxlength="6">
+                    <button id="disable-send-btn" class="btn-send-code" onclick="sendDisableCode()">Send Code</button>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('disable-modal')">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmDisable()">Disable</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2FA Confirm Modal (for verified email/phone) -->
+    <div id="confirm-2fa-modal" class="modal-overlay">
+        <div class="modal" style="text-align: center;">
+            <div class="modal-header">
+                <div class="modal-icon" style="background: #eff6ff;">🔐</div>
+                <h3 class="modal-title">Enable Two-Factor Authentication</h3>
+                <p id="confirm-2fa-desc" class="modal-desc">You will be using the following email address for 2FA *****rsw@xxhi.cc</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('confirm-2fa-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="confirm2FAFromConfirm()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2FA Verify First Modal (for unverified email/phone) -->
+    <div id="verify-first-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-icon" style="background: #eff6ff;">🔐</div>
+                <h3 class="modal-title">Enable Two-Factor Authentication</h3>
+                <p id="verify-first-desc" class="modal-desc">Verify your email address before enabling 2FA</p>
+            </div>
+            <div class="form-group">
+                <label class="form-label" id="verify-first-input-label">Email Address</label>
+                <input type="text" id="verify-first-input" class="form-input" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Verification Code</label>
+                <div class="verification-input-wrapper">
+                    <input type="text" id="verify-first-code" class="form-input" placeholder="Enter 6-digit code" maxlength="6">
+                    <button id="verify-first-send-btn" class="btn-send-code" onclick="sendVerifyFirstCode()">Send Code</button>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('verify-first-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmVerifyFirst()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Disable Success Modal (保留禁用成功的弹窗或也改为toast，这里保留以备万一) -->
+    <div id="success-modal" class="modal-overlay">
+        <div class="modal" style="text-align: center;">
+            <div class="modal-header">
+                <div id="success-icon" class="modal-icon success-icon">✓</div>
+                <h3 id="success-title" class="modal-title">2FA Disabled</h3>
+                <p id="success-desc" class="modal-desc">Two-factor authentication has been turned off.</p>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 8px;" onclick="closeModal('success-modal')">Got it</button>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let twoFAState = {
+            enabled: false,
+            method: null,
+            countdown: 0
+        };
+
+        let hubActive = true;
+
+        // Email and Phone verification state
+        let verificationState = {
+            email: false,
+            phone: false
+        };
+
+        // Toggle Hub submenu
+        function toggleHub(event) {
+            event.preventDefault();
+            hubActive = !hubActive;
+            
+            const subSidebar = document.getElementById('sub-sidebar');
+            const mainContent = document.getElementById('main-content');
+            const footerBar = document.getElementById('footer-bar');
+            const hubNav = document.getElementById('hub-nav');
+            
+            if (hubActive) {
+                subSidebar.classList.add('show');
+                mainContent.classList.add('with-subnav');
+                mainContent.classList.remove('no-subnav');
+                footerBar.style.left = '272px';
+                hubNav.classList.add('active');
+            } else {
+                subSidebar.classList.remove('show');
+                mainContent.classList.remove('with-subnav');
+                mainContent.classList.add('no-subnav');
+                footerBar.style.left = '72px';
+                hubNav.classList.remove('active');
+            }
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.sub-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.sub-nav-item').classList.add('active');
+
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Toggle 2FA Section (expand/collapse)
+        function toggle2FASection() {
+            const options = document.getElementById('twofa-options');
+            const arrow = document.getElementById('twofa-arrow');
+            
+            if (options.style.display === 'none') {
+                options.style.display = 'block';
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                options.style.display = 'none';
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Toggle 2FA Method
+        function toggle2FA(method, event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            
+            if (twoFAState.enabled && twoFAState.method === method) {
+                // Disable current 2FA method
+                openDisableModal(method);
+            } else if (twoFAState.enabled && twoFAState.method !== method) {
+                // Switching from one method to another
+                const currentMethod = twoFAState.method;
+                const newMethod = method;
+                
+                // Check if corresponding email/phone is verified for new method
+                if (newMethod === 'sms') {
+                    if (verificationState.phone) {
+                        openConfirm2FAModal('sms', currentMethod);
+                    } else {
+                        openVerifyFirstModal('sms', currentMethod);
+                    }
+                } else {
+                    if (verificationState.email) {
+                        openConfirm2FAModal('email', currentMethod);
+                    } else {
+                        openVerifyFirstModal('email', currentMethod);
+                    }
+                }
+            } else if (!twoFAState.enabled) {
+                // Enable 2FA for the first time
+                if (method === 'sms') {
+                    if (verificationState.phone) {
+                        openConfirm2FAModal('sms');
+                    } else {
+                        openVerifyFirstModal('sms');
+                    }
+                } else {
+                    if (verificationState.email) {
+                        openConfirm2FAModal('email');
+                    } else {
+                        openVerifyFirstModal('email');
+                    }
+                }
+            }
+        }
+
+        // Open Confirm 2FA Modal (for verified email/phone)
+        function openConfirm2FAModal(method, switchingFrom = null) {
+            const modal = document.getElementById('confirm-2fa-modal');
+            const desc = document.getElementById('confirm-2fa-desc');
+            
+            let baseText = '';
+            if (method === 'sms') {
+                baseText = 'You will be using the following phone number for 2FA *****8888';
+            } else {
+                baseText = 'You will be using the following email address for 2FA *****rsw@xxhi.cc';
+            }
+            
+            // Add switching warning if applicable
+            if (switchingFrom) {
+                const fromMethodText = switchingFrom === 'sms' ? 'SMS' : 'Email';
+                baseText += `<br><br><span style="color: #dc2626; font-size: 13px;">⚠️ Enabling this will disable your current ${fromMethodText} 2FA.</span>`;
+            }
+            
+            desc.innerHTML = baseText;
+            modal.dataset.method = method;
+            modal.dataset.switchingFrom = switchingFrom || '';
+            modal.classList.add('show');
+        }
+
+        // Open Verify First Modal (for unverified email/phone)
+        let verifyFirstCountdown = 0;
+        function openVerifyFirstModal(method, switchingFrom = null) {
+            const modal = document.getElementById('verify-first-modal');
+            const desc = document.getElementById('verify-first-desc');
+            const inputLabel = document.getElementById('verify-first-input-label');
+            const input = document.getElementById('verify-first-input');
+            
+            let baseText = '';
+            if (method === 'sms') {
+                baseText = 'Verify your phone number before enabling 2FA';
+                inputLabel.textContent = 'Phone Number';
+                input.placeholder = 'Enter your phone number';
+            } else {
+                baseText = 'Verify your email address before enabling 2FA';
+                inputLabel.textContent = 'Email Address';
+                input.placeholder = 'Enter your email address';
+            }
+            
+            // Add switching warning if applicable
+            if (switchingFrom) {
+                const fromMethodText = switchingFrom === 'sms' ? 'SMS' : 'Email';
+                baseText += `<br><br><span style="color: #dc2626; font-size: 13px;">⚠️ Enabling this will disable your current ${fromMethodText} 2FA.</span>`;
+            }
+            
+            desc.innerHTML = baseText;
+            
+            // Reset input
+            input.value = '';
+            document.getElementById('verify-first-code').value = '';
+            
+            modal.dataset.method = method;
+            modal.dataset.switchingFrom = switchingFrom || '';
+            modal.classList.add('show');
+        }
+
+        // Send code for verify first modal
+        function sendVerifyFirstCode() {
+            const btn = document.getElementById('verify-first-send-btn');
+            if (verifyFirstCountdown > 0) return;
+            
+            btn.disabled = true;
+            verifyFirstCountdown = 60;
+            updateVerifyFirstCountdown(btn);
+        }
+
+        // Update countdown for verify first modal
+        function updateVerifyFirstCountdown(btn) {
+            if (verifyFirstCountdown > 0) {
+                btn.textContent = verifyFirstCountdown + 's';
+                verifyFirstCountdown--;
+                setTimeout(() => updateVerifyFirstCountdown(btn), 1000);
+            } else {
+                btn.textContent = 'Send Code';
+                btn.disabled = false;
+            }
+        }
+
+        // Confirm from confirm modal (verified case)
+        function confirm2FAFromConfirm() {
+            const modal = document.getElementById('confirm-2fa-modal');
+            const method = modal.dataset.method;
+            const switchingFrom = modal.dataset.switchingFrom;
+            
+            twoFAState.enabled = true;
+            twoFAState.method = method;
+            
+            updateUI();
+            closeModal('confirm-2fa-modal');
+            
+            // Show appropriate toast message
+            const message = method === 'sms' 
+                ? 'SMS Authentication has been enabled' 
+                : 'Email Authentication has been enabled';
+            showToast(message);
+            
+            // If switching, show additional toast about the previous method being disabled
+            if (switchingFrom) {
+                const prevMessage = switchingFrom === 'sms'
+                    ? 'SMS Authentication has been disabled'
+                    : 'Email Authentication has been disabled';
+                setTimeout(() => showToast(prevMessage), 500);
+            }
+        }
+
+        // Confirm from verify first modal (unverified case)
+        function confirmVerifyFirst() {
+            const modal = document.getElementById('verify-first-modal');
+            const method = modal.dataset.method;
+            const switchingFrom = modal.dataset.switchingFrom;
+            const inputValue = document.getElementById('verify-first-input').value;
+            const codeValue = document.getElementById('verify-first-code').value;
+            
+            if (!inputValue || !codeValue) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Update verification state
+            if (method === 'sms') {
+                verificationState.phone = true;
+                document.getElementById('phone-icon').classList.add('success');
+                document.getElementById('phone-status').textContent = '*****8888';
+                document.getElementById('phone-status').classList.remove('unverified');
+                document.getElementById('phone-status').classList.add('verified');
+                document.getElementById('phone-btn').textContent = 'Change';
+                document.getElementById('phone-btn').classList.remove('btn-blue');
+                document.getElementById('phone-btn').classList.add('btn-outline');
+                document.getElementById('phone-btn').onclick = null;
+            } else {
+                verificationState.email = true;
+                document.getElementById('email-icon').classList.add('success');
+                document.getElementById('email-status').textContent = '*****rsw@xxhi.cc';
+                document.getElementById('email-status').classList.remove('unverified');
+                document.getElementById('email-status').classList.add('verified');
+                document.getElementById('email-btn').textContent = 'Change';
+                document.getElementById('email-btn').classList.remove('btn-blue');
+                document.getElementById('email-btn').classList.add('btn-outline');
+                document.getElementById('email-btn').onclick = null;
+            }
+            
+            // Enable 2FA
+            twoFAState.enabled = true;
+            twoFAState.method = method;
+            
+            updateUI();
+            closeModal('verify-first-modal');
+            
+            // Show verification success toast
+            if (method === 'sms') {
+                showToast('Phone number verified successfully');
+                setTimeout(() => showToast('SMS Authentication has been enabled'), 500);
+            } else {
+                showToast('Email verified successfully');
+                setTimeout(() => showToast('Email Authentication has been enabled'), 500);
+            }
+            
+            // If switching, show additional toast about the previous method being disabled
+            if (switchingFrom) {
+                const prevMessage = switchingFrom === 'sms'
+                    ? 'SMS Authentication has been disabled'
+                    : 'Email Authentication has been disabled';
+                setTimeout(() => showToast(prevMessage), 1000);
+            }
+        }
+
+        // Open Disable Modal
+        function openDisableModal(method) {
+            const modal = document.getElementById('disable-modal');
+            const desc = document.getElementById('disable-modal-desc');
+            desc.textContent = method === 'sms'
+                ? 'Enter the verification code sent to your phone to disable 2FA. This will make your account less secure.'
+                : 'Enter the verification code sent to your email to disable 2FA. This will make your account less secure.';
+            modal.classList.add('show');
+            modal.dataset.method = method;
+        }
+
+        // Old enable modal functions - kept for reference but not used in new flow
+        // Open Enable Modal
+        function openEnableModal(method) {
+            // This function is deprecated, use openConfirm2FAModal or openVerifyFirstModal instead
+        }
+
+        // Close Modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        // Send Code
+        function sendCode() {
+            const btn = document.getElementById('send-code-btn');
+            if (twoFAState.countdown > 0) return;
+            
+            btn.disabled = true;
+            twoFAState.countdown = 60;
+            updateCountdown(btn);
+        }
+
+        // Send Disable Code
+        function sendDisableCode() {
+            const btn = document.getElementById('disable-send-btn');
+            if (twoFAState.countdown > 0) return;
+            
+            btn.disabled = true;
+            twoFAState.countdown = 60;
+            updateCountdown(btn);
+        }
+
+        // Update Countdown
+        function updateCountdown(btn) {
+            if (twoFAState.countdown > 0) {
+                btn.textContent = twoFAState.countdown + 's';
+                btn.classList.add('countdown');
+                twoFAState.countdown--;
+                setTimeout(() => updateCountdown(btn), 1000);
+            } else {
+                btn.textContent = 'Send Code';
+                btn.disabled = false;
+                btn.classList.remove('countdown');
+            }
+        }
+
+        // Show Toast
+        function showToast(message, duration = 3000) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div class="toast-icon">✓</div>
+                <div class="toast-content">
+                    <span class="toast-message">${message}</span>
+                </div>
+                <button class="toast-close" onclick="closeToast(this)">×</button>
+            `;
+            container.appendChild(toast);
+            
+            // Auto close
+            setTimeout(() => {
+                closeToast(toast.querySelector('.toast-close'));
+            }, duration);
+        }
+
+        // Close Toast
+        function closeToast(closeBtn) {
+            const toast = closeBtn.closest('.toast');
+            if (toast) {
+                toast.classList.add('toast-exit');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }
+        }
+
+        // Confirm Enable (old modal, kept for reference)
+        function confirmEnable() {
+            // This function is deprecated, use confirm2FAFromConfirm or confirmVerifyFirst instead
+        }
+
+        // Confirm Disable
+        function confirmDisable() {
+            const modal = document.getElementById('disable-modal');
+            const method = modal.dataset.method;
+            
+            twoFAState.enabled = false;
+            twoFAState.method = null;
+            
+            updateUI();
+            closeModal('disable-modal');
+            
+            // Show toast instead of modal
+            const message = method === 'sms'
+                ? 'SMS Authentication has been disabled'
+                : 'Email Authentication has been disabled';
+            showToast(message);
+        }
+
+        // Update UI
+        function updateUI() {
+            const listBadge = document.getElementById('list-2fa-badge');
+            
+            const smsToggleCard = document.getElementById('sms-toggle-card');
+            const emailToggleCard = document.getElementById('email-toggle-card');
+            const smsMethodCard = document.getElementById('sms-method-card');
+            const emailMethodCard = document.getElementById('email-method-card');
+            
+            if (twoFAState.enabled) {
+                listBadge.className = 'status-badge enabled';
+                listBadge.textContent = 'Enabled';
+                
+                if (twoFAState.method === 'sms') {
+                    smsToggleCard.classList.add('active');
+                    emailToggleCard.classList.remove('active');
+                    smsMethodCard.classList.add('active');
+                    emailMethodCard.classList.remove('active');
+                } else {
+                    smsToggleCard.classList.remove('active');
+                    emailToggleCard.classList.add('active');
+                    smsMethodCard.classList.remove('active');
+                    emailMethodCard.classList.add('active');
+                }
+            } else {
+                listBadge.className = 'status-badge disabled';
+                listBadge.textContent = 'Disabled';
+                
+                smsToggleCard.classList.remove('active');
+                emailToggleCard.classList.remove('active');
+                smsMethodCard.classList.remove('active');
+                emailMethodCard.classList.remove('active');
+            }
+        }
+
+        // Verify Email - simplified direct verification
+        function verifyEmail() {
+            verificationState.email = true;
+            
+            // Update UI
+            document.getElementById('email-icon').classList.add('success');
+            document.getElementById('email-status').textContent = '*****rsw@xxhi.cc';
+            document.getElementById('email-status').classList.remove('unverified');
+            document.getElementById('email-status').classList.add('verified');
+            document.getElementById('email-btn').textContent = 'Change';
+            document.getElementById('email-btn').classList.remove('btn-blue');
+            document.getElementById('email-btn').classList.add('btn-outline');
+            document.getElementById('email-btn').onclick = null;
+            
+            showToast('Email verified successfully');
+        }
+
+        // Verify Phone - simplified direct verification
+        function verifyPhone() {
+            verificationState.phone = true;
+            
+            // Update UI
+            document.getElementById('phone-icon').classList.add('success');
+            document.getElementById('phone-status').textContent = '*****8888';
+            document.getElementById('phone-status').classList.remove('unverified');
+            document.getElementById('phone-status').classList.add('verified');
+            document.getElementById('phone-btn').textContent = 'Change';
+            document.getElementById('phone-btn').classList.remove('btn-blue');
+            document.getElementById('phone-btn').classList.add('btn-outline');
+            document.getElementById('phone-btn').onclick = null;
+            
+            showToast('Phone number verified successfully');
+        }
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
